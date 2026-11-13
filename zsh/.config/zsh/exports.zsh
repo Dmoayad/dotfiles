@@ -50,6 +50,9 @@ bindkey '^ ' autosuggest-accept
 case "$(uname -s)" in
 
 Darwin)
+    # docker mcp refuses to run unless Docker Desktop is up; skip that check when OrbStack is the engine
+    [ -d /Applications/OrbStack.app ] && export DOCKER_MCP_IN_CONTAINER=1
+
     # if [ 0 -eq $( (ps aux | grep -v grep | grep -ci gpg-agent)) ]; then
     #     # echo "gpg is now running"
     #     eval "$(gpg-agent --enable-ssh-support --daemon)"
