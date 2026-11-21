@@ -35,9 +35,9 @@ export GPG_TTY="$(tty)"
 autoload -Uz compinit && compinit -C
 
 # jenv eval
-eval "$(jenv init -)"
-eval "$(fnm env)"
-eval "$(zoxide init zsh)"
+command -v jenv >/dev/null && eval "$(jenv init -)"
+command -v fnm >/dev/null && eval "$(fnm env)"
+command -v zoxide >/dev/null && eval "$(zoxide init zsh)"
 # eval "$(pip completion --zsh)"
 # compctl -K _pip_completion pip3
 # eval "$(pixi completion --shell zsh)"
@@ -77,6 +77,11 @@ Darwin)
 Linux)
 
     gpgconf --launch gpg-agent
+    gpg-connect-agent updatestartuptty /bye >/dev/null 2>&1
+
+    # Omarchy installs its tools (node, gh, claude, ...) through mise; bash gets this from Omarchy's rc
+    command -v mise >/dev/null && eval "$(mise activate zsh)"
+
     # >>> conda initialize >>>
     # !! Contents within this block are managed by 'conda init' !!
     __conda_setup="$('$HOME/.miniconda/bin/conda' 'shell.zsh' 'hook' 2>/dev/null)"
