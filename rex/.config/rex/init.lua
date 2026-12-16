@@ -1,0 +1,1 @@
+-- Rex defaults on purpose. Add your own keys here, e.g. rex.bind("cmd+d", "pane.split", { direction = "right" })
